@@ -1,0 +1,37 @@
+{
+  "id": "nemohermes",
+  "name": "NemoHermes",
+  "version": "0.1.0",
+  "description": "Compatibility bridge for the NemoHermes NVIDIA/Spark capability layer used by Hermes Agent and NemoClaw users",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "profile": {
+        "type": "string",
+        "description": "Hardware/runtime profile to optimize for",
+        "default": "dgx-spark"
+      },
+      "preferLocal": {
+        "type": "boolean",
+        "description": "Prefer local Spark-hosted services over cloud routes when capability matches",
+        "default": true
+      },
+      "allowCloudFallback": {
+        "type": "boolean",
+        "description": "Allow cloud fallback when no local or hybrid service satisfies a route",
+        "default": true
+      },
+      "registryPath": {
+        "type": "string",
+        "description": "Path to the persisted NemoHermes registry cache",
+        "default": "~/.nemohermes/registry.json"
+      },
+      "registryMaxAgeMs": {
+        "type": "number",
+        "description": "Maximum cache age before NemoHermes refreshes discovery",
+        "default": 300000
+      }
+    },
+    "additionalProperties": false
+  }
+}
