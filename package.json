@@ -5,11 +5,11 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-org/NemoHermes.git"
+    "url": "https://github.com/Hmbown/NemoHermes.git"
   },
-  "homepage": "https://github.com/your-org/NemoHermes",
+  "homepage": "https://github.com/Hmbown/NemoHermes",
   "bugs": {
-    "url": "https://github.com/your-org/NemoHermes/issues"
+    "url": "https://github.com/Hmbown/NemoHermes/issues"
   },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

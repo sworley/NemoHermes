@@ -90,4 +90,4 @@ NemoHermes treats that pairing as a first-class workflow problem: discovery, cac
 
 ## Publishing checklist
 
-Before pushing this public, replace the placeholder GitHub URLs in `package.json` with the real org/user path.
+Before making this public, decide whether the repo still wants any private-only notes, secrets references, or alpha-only setup details removed.
