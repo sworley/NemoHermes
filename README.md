@@ -23,6 +23,19 @@ The repo keeps a NemoClaw-compatible manifest because that host can load it, but
 - a static NVIDIA capability catalog covering text, vision, STT, TTS, V2V, training, fine-tuning, and hosting
 - role-based routing with modality and feature constraints such as streaming, tool calling, structured output, backend preference, and realtime preference
 
+## Alpha status
+
+This is an early alpha aimed at two groups:
+- Hermes Agent users building a serious local-first setup on NVIDIA hardware
+- NemoClaw users on DGX Spark or Mac + Spark layouts
+
+If you try it, the most useful feedback is concrete:
+- what services you had running
+- what NemoHermes discovered or missed
+- what route you expected
+- what route it actually picked
+- what part of the DGX Spark or Mac + Spark workflow still felt annoying
+
 ## Quick start
 
 ```bash
@@ -31,6 +44,7 @@ npm test
 npm run build
 node dist/standalone.js doctor
 node dist/standalone.js discover
+node dist/standalone.js models
 node dist/standalone.js route --role vision --input text,image --output text --backend sglang --structured-output
 ```
 
