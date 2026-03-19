@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "NVIDIA capability registry and Spark-aware routing layer for Hermes Agent and NemoClaw users",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/NemoHermes.git"
+  },
+  "homepage": "https://github.com/your-org/NemoHermes",
+  "bugs": {
+    "url": "https://github.com/your-org/NemoHermes/issues"
+  },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
@@ -54,6 +62,8 @@
   "files": [
     "dist/",
     "README.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
     "docs/",
     "openclaw.plugin.json"
   ]

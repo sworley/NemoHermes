@@ -38,6 +38,10 @@ function ensureModalities(values: Modality[], logger: PluginCliContext["logger"]
   return true;
 }
 
+function emitJson(logger: PluginCliContext["logger"], payload: unknown): void {
+  logger.info(JSON.stringify(payload, null, 2));
+}
+
 function registerCommandTree(
   command: Command,
   logger: PluginCliContext["logger"],
@@ -46,8 +50,13 @@ function registerCommandTree(
   command
     .command("discover")
     .description("Probe local services and refresh the persisted NemoHermes registry cache")
-    .action(async () => {
+    .option("--json", "Emit JSON instead of formatted text")
+    .action(async (opts: { json?: boolean }) => {
       const registry = await syncRegistry(pluginConfig, { forceRefresh: true });
+      if (opts.json) {
+        emitJson(logger, registry);
+        return;
+      }
       logModels(logger, registry.state.services, {
         registryPath: registry.path,
         registrySource: registry.source,
@@ -58,8 +67,13 @@ function registerCommandTree(
   command
     .command("models")
     .description("Show the merged local + NVIDIA capability registry from cache or fresh discovery")
-    .action(async () => {
+    .option("--json", "Emit JSON instead of formatted text")
+    .action(async (opts: { json?: boolean }) => {
       const registry = await syncRegistry(pluginConfig);
+      if (opts.json) {
+        emitJson(logger, registry.state);
+        return;
+      }
       logModels(logger, registry.state.services, {
         registryPath: registry.path,
         registrySource: registry.source,
@@ -78,6 +92,7 @@ function registerCommandTree(
     .option("--tool-calling", "Require tool calling support")
     .option("--structured-output", "Require structured output support")
     .option("--realtime", "Prefer realtime-capable services")
+    .option("--json", "Emit JSON instead of formatted text")
     .action(
       async (opts: {
         role: CapabilityRole;
@@ -88,6 +103,7 @@ function registerCommandTree(
         toolCalling?: boolean;
         structuredOutput?: boolean;
         realtime?: boolean;
+        json?: boolean;
       }) => {
         if (!routeChoices.includes(opts.role)) {
           logger.error(`Unknown role '${opts.role}'. Supported: ${routeChoices.join(", ")}`);
@@ -120,9 +136,50 @@ function registerCommandTree(
             profile: pluginConfig.profile,
           },
         );
+        if (opts.json) {
+          emitJson(logger, decision);
+          return;
+        }
         logRouteDecision(logger, decision);
       },
     );
+
+  command
+    .command("registry")
+    .description("Inspect or refresh the persisted registry cache")
+    .option("--refresh", "Force a refresh before printing registry info")
+    .option("--json", "Emit JSON instead of formatted text")
+    .action(async (opts: { refresh?: boolean; json?: boolean }) => {
+      const inspection = opts.refresh
+        ? await syncRegistry(pluginConfig, { forceRefresh: true })
+        : await inspectRegistry(pluginConfig);
+
+      if ("state" in inspection && "source" in inspection) {
+        if (opts.json) {
+          emitJson(logger, inspection);
+          return;
+        }
+        logger.info("NemoHermes registry");
+        logger.info(`  path=${inspection.path}`);
+        logger.info(`  source=${inspection.source}`);
+        logger.info(`  updatedAt=${inspection.state.updatedAt}`);
+        logger.info(`  services=${inspection.state.services.length}`);
+        return;
+      }
+
+      if (opts.json) {
+        emitJson(logger, inspection);
+        return;
+      }
+      logger.info("NemoHermes registry");
+      logger.info(`  path=${inspection.path}`);
+      logger.info(`  cachePresent=${inspection.state ? "yes" : "no"}`);
+      logger.info(`  cacheFresh=${inspection.isFresh}`);
+      if (inspection.state) {
+        logger.info(`  updatedAt=${inspection.state.updatedAt}`);
+        logger.info(`  services=${inspection.state.services.length}`);
+      }
+    });
 
   command
     .command("doctor")

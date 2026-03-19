@@ -45,7 +45,9 @@ npm run build
 node dist/standalone.js doctor
 node dist/standalone.js discover
 node dist/standalone.js models
+node dist/standalone.js registry
 node dist/standalone.js route --role vision --input text,image --output text --backend sglang --structured-output
+node dist/standalone.js route --role stt --input audio --output text --realtime --json
 ```
 
 If you are loading NemoHermes through a host that expects the compatibility manifest, use:
@@ -83,3 +85,9 @@ NemoHermes treats that pairing as a first-class workflow problem: discovery, cac
 - [Getting Started on Spark](docs/get-started/nemohermes-spark.md)
 - [Mac + Spark Ergonomics](docs/get-started/mac-plus-spark.md)
 - [Architecture Reference](docs/reference/nemohermes-architecture.md)
+- [Alpha Release Note](docs/release-alpha.md)
+- [Contributing](CONTRIBUTING.md)
+
+## Publishing checklist
+
+Before pushing this public, replace the placeholder GitHub URLs in `package.json` with the real org/user path.
