@@ -86,6 +86,7 @@ NemoHermes treats that pairing as a first-class workflow problem: discovery, cac
 - [Mac + Spark Ergonomics](docs/get-started/mac-plus-spark.md)
 - [Architecture Reference](docs/reference/nemohermes-architecture.md)
 - [Alpha Release Note](docs/release-alpha.md)
+- [Alpha Feedback Checklist](docs/alpha-feedback-checklist.md)
 - [Contributing](CONTRIBUTING.md)
 
 ## Publishing checklist

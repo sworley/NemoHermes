@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: NemoHermes alpha note
+    url: https://github.com/Hmbown/NemoHermes/blob/main/docs/release-alpha.md
+    about: Read the alpha note before filing feedback.
