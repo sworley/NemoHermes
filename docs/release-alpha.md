@@ -1,6 +1,6 @@
 # NemoHermes v0.1.0 alpha
 
-First public alpha release of NemoHermes: a standalone NVIDIA capability registry and routing layer for Hermes Agent users and NemoClaw users, with a strong focus on DGX Spark and Mac + Spark workflows.
+First public alpha release of NemoHermes: a local NVIDIA capability registry and routing layer for AI services, with integration support for Hermes Agent and NemoClaw and a strong focus on DGX Spark and Mac + Spark workflows.
 
 ## What is in this release
 
@@ -18,6 +18,8 @@ First public alpha release of NemoHermes: a standalone NVIDIA capability registr
 - operators working in mixed Mac + Spark setups
 
 ## Quick start
+
+Install from the repo, then run:
 
 ```bash
 npx nemohermes doctor

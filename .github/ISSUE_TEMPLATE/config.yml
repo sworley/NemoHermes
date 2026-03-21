@@ -6,3 +6,6 @@ contact_links:
   - name: NemoHermes release notes
     url: https://github.com/Hmbown/NemoHermes/blob/main/docs/release-alpha.md
     about: Read the current release notes before filing feedback.
+  - name: NemoHermes feedback checklist
+    url: https://github.com/Hmbown/NemoHermes/blob/main/docs/alpha-feedback-checklist.md
+    about: See the information that makes bug reports and routing feedback useful.

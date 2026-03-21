@@ -7,6 +7,13 @@ NemoHermes is a local NVIDIA capability registry and routing layer for AI servic
 
 It discovers local AI services, normalizes them into one registry, persists that registry on disk, and routes work by capability instead of raw ports or model strings.
 
+## At a glance
+
+- discover local NVIDIA-backed AI services
+- cache a merged capability registry on disk
+- route by role such as `chat`, `vision`, `stt`, and `tts`
+- inspect what NemoHermes would choose before wiring it into a larger system
+
 ## Audience and scope
 
 NemoHermes is for:
@@ -41,9 +48,16 @@ If you try it, the most useful feedback is concrete:
 
 ## Quick start
 
+Install dependencies and verify the repo:
+
 ```bash
 npm install
 npm run verify
+```
+
+Then inspect the local environment:
+
+```bash
 npx nemohermes doctor
 npx nemohermes discover
 npx nemohermes models
@@ -88,7 +102,7 @@ NemoHermes treats that pairing as a primary workflow: discovery, caching, routin
 - [Mac + Spark Ergonomics](docs/get-started/mac-plus-spark.md)
 - [Architecture Reference](docs/reference/nemohermes-architecture.md)
 - [Release Notes for v0.1.0](docs/release-alpha.md)
-- [Alpha Feedback Checklist](docs/alpha-feedback-checklist.md)
+- [Feedback Checklist](docs/alpha-feedback-checklist.md)
 - [Security Policy](SECURITY.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Contributing](CONTRIBUTING.md)

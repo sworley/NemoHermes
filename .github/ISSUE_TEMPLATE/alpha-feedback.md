@@ -1,7 +1,7 @@
 ---
-name: Alpha feedback
+name: Feedback report
 about: Report what NemoHermes discovered, routed, or missed on your NVIDIA setup
-title: "[alpha] "
+title: "[feedback] "
 labels: [alpha-feedback]
 assignees: []
 ---
