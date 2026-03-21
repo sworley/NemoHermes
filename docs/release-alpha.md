@@ -1,57 +1,44 @@
-# NemoHermes alpha note
+# NemoHermes v0.1.0 alpha
 
-NemoHermes is a standalone NVIDIA/Spark capability layer for:
-- Hermes Agent users
-- NemoClaw users
-- people building local-first AI workflows on DGX Spark
+First public alpha release of NemoHermes: a standalone NVIDIA capability registry and routing layer for Hermes Agent users and NemoClaw users, with a strong focus on DGX Spark and Mac + Spark workflows.
 
-It is not aimed at generic OpenClaw users.
+## What is in this release
 
-## What to tell testers
+- standalone `nemohermes` CLI for discovery, registry inspection, routing, and environment checks
+- persistent local registry cache at `~/.nemohermes/registry.json`
+- discovery probes for vLLM, SGLang, NIM, faster-whisper, and Piper
+- static NVIDIA-oriented capability catalog covering text, vision, speech, voice, training, fine-tuning, and hosting roles
+- explainable routing based on role, modality, structured output, tool calling, backend preference, and realtime preference
+- NemoClaw-compatible manifest and command surface for host integration
 
-Try this if you already have some combination of:
-- NIM
-- vLLM
-- SGLang
-- local STT
-- local TTS
-- a DGX Spark host
-- a Mac + Spark desk setup
+## Who this is for
 
-The current alpha is useful for:
-- discovering what local services exist
-- keeping a cached registry of them
-- seeing a merged NVIDIA-oriented capability catalog
-- explaining which service would be chosen for a capability role
+- Hermes Agent users running local NVIDIA-backed services
+- NemoClaw users on DGX Spark
+- operators working in mixed Mac + Spark setups
 
-## Example test flow
+## Quick start
 
 ```bash
-npm install
-npm test
-npm run build
 npx nemohermes doctor
 npx nemohermes discover
 npx nemohermes models
-npx nemohermes route --role chat --input text --output text
-npx nemohermes route --role stt --input audio --output text --realtime
-npx nemohermes route --role tts --input text --output audio --realtime
+npx nemohermes route --role vision --input text,image --output text
 ```
 
-## Best feedback
+## Feedback that helps most
 
-The most valuable reports are not vibes alone.
-They should include:
+Useful reports are concrete:
 - machine type
 - which services were running
 - expected route
 - actual route
 - missing service metadata
-- bad assumptions about Spark or Mac + Spark ergonomics
+- rough edges in Spark or Mac + Spark workflows
 
 ## Current rough edges
 
-- discovery still relies on fixed probe targets and heuristics
-- NVIDIA catalog entries are partly conceptual for workflow surfaces like training and fine-tuning
+- discovery still relies on known probe targets and heuristics
+- some catalog entries are workflow-oriented rather than runtime-driven
 - host integrations are still shallow
-- this is the capability layer, not the whole end-user shell
+- this is the capability layer, not the full end-user shell

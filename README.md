@@ -1,5 +1,8 @@
 # NemoHermes
 
+[![CI](https://github.com/Hmbown/NemoHermes/actions/workflows/ci.yml/badge.svg)](https://github.com/Hmbown/NemoHermes/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Hmbown/NemoHermes?display_name=tag)](https://github.com/Hmbown/NemoHermes/releases)
+
 NemoHermes is the standalone NVIDIA capability registry and routing layer for Hermes Agent users and NemoClaw users on NVIDIA hardware, especially DGX Spark.
 
 It discovers local AI services, normalizes them into one registry, persists that registry on disk, and routes work by capability instead of raw ports or model strings.
@@ -86,6 +89,8 @@ NemoHermes treats that pairing as a first-class workflow problem: discovery, cac
 - [Architecture Reference](docs/reference/nemohermes-architecture.md)
 - [Alpha Release Note](docs/release-alpha.md)
 - [Alpha Feedback Checklist](docs/alpha-feedback-checklist.md)
+- [Security Policy](SECURITY.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Contributing](CONTRIBUTING.md)
 
 ## Verification

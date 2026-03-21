@@ -67,8 +67,10 @@
     "dist/",
     "README.md",
     "CHANGELOG.md",
+    "CODE_OF_CONDUCT.md",
     "CONTRIBUTING.md",
     "LICENSE",
+    "SECURITY.md",
     "docs/",
     "openclaw.plugin.json"
   ]
