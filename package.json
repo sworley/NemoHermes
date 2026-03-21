@@ -32,12 +32,15 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check": "npm run lint && npm run format:check && tsc --noEmit",
-    "clean": "rm -rf dist/"
+    "clean": "rm -rf dist/",
+    "prepack": "npm run build",
+    "verify": "npm test && npm run check && npm run build && npm pack --dry-run"
   },
   "dependencies": {
     "commander": "^13.1.0"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.1",
     "@types/node": "^20.19.37",
     "@typescript-eslint/eslint-plugin": "^8.57.0",
     "@typescript-eslint/parser": "^8.57.0",
@@ -45,6 +48,7 @@
     "eslint-config-prettier": "^10.1.8",
     "prettier": "^3.8.1",
     "typescript": "^5.4.0",
+    "typescript-eslint": "^8.57.0",
     "vitest": "^4.1.0"
   },
   "engines": {
@@ -62,6 +66,7 @@
   "files": [
     "dist/",
     "README.md",
+    "CHANGELOG.md",
     "CONTRIBUTING.md",
     "LICENSE",
     "docs/",

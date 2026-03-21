@@ -24,7 +24,11 @@ export type CapabilityRole =
 
 export type Modality = "text" | "image" | "audio" | "video";
 
-export type DeploymentProfile = "dgx-spark" | "mac-plus-spark" | "nvidia-workstation" | "generic";
+export type DeploymentProfile =
+  | "dgx-spark"
+  | "mac-plus-spark"
+  | "nvidia-workstation"
+  | "generic";
 
 export type ServiceAudience = "hermes-agent" | "nemoclaw";
 
@@ -40,7 +44,11 @@ export type ServiceCategory =
   | "fine-tuning"
   | "hosting";
 
-export type ServiceTransport = "openai-compatible" | "http" | "grpc" | "workflow";
+export type ServiceTransport =
+  | "openai-compatible"
+  | "http"
+  | "grpc"
+  | "workflow";
 
 export interface ServiceHealth {
   reachable: boolean;

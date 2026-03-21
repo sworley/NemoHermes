@@ -22,7 +22,9 @@ const logger = {
 const program = new Command();
 program
   .name("nemohermes")
-  .description("NemoHermes: NVIDIA/Spark capability registry for Hermes Agent and NemoClaw")
+  .description(
+    "NemoHermes: NVIDIA/Spark capability registry for Hermes Agent and NemoClaw",
+  )
   .showHelpAfterError();
 
 const config = normalizeNemoHermesConfig(loadEnvConfig());

@@ -40,14 +40,13 @@ If you try it, the most useful feedback is concrete:
 
 ```bash
 npm install
-npm test
-npm run build
-node dist/standalone.js doctor
-node dist/standalone.js discover
-node dist/standalone.js models
-node dist/standalone.js registry
-node dist/standalone.js route --role vision --input text,image --output text --backend sglang --structured-output
-node dist/standalone.js route --role stt --input audio --output text --realtime --json
+npm run verify
+npx nemohermes doctor
+npx nemohermes discover
+npx nemohermes models
+npx nemohermes registry
+npx nemohermes route --role vision --input text,image --output text --backend sglang --structured-output
+npx nemohermes route --role stt --input audio --output text --realtime --json
 ```
 
 If you are loading NemoHermes through a host that expects the compatibility manifest, use:
@@ -92,3 +91,12 @@ NemoHermes treats that pairing as a first-class workflow problem: discovery, cac
 ## Publishing checklist
 
 Before making this public, decide whether the repo still wants any private-only notes, secrets references, or alpha-only setup details removed.
+
+For a GitHub-ready release candidate, the current verification path is:
+
+```bash
+npm ci
+npm run verify
+```
+
+That runs tests, lint, formatting checks, type-checking, a clean build, and `npm pack --dry-run`.

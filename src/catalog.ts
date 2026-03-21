@@ -53,7 +53,8 @@ export const staticCatalog: ServiceRecord[] = [
       audience: ["hermes-agent", "nemoclaw"],
       tags: ["text", "reasoning", "coding", "hosted-fallback"],
       priority: 12,
-      notes: "Cloud fallback for text-heavy agent work when no local Spark-backed model is available.",
+      notes:
+        "Cloud fallback for text-heavy agent work when no local Spark-backed model is available.",
     },
   }),
   catalogEntry({
@@ -82,7 +83,8 @@ export const staticCatalog: ServiceRecord[] = [
       audience: ["hermes-agent", "nemoclaw"],
       tags: ["vision", "multimodal", "analysis"],
       priority: 10,
-      notes: "Fallback vision surface for image-grounded chat and screenshot analysis.",
+      notes:
+        "Fallback vision surface for image-grounded chat and screenshot analysis.",
     },
   }),
   catalogEntry({
@@ -110,7 +112,8 @@ export const staticCatalog: ServiceRecord[] = [
       audience: ["hermes-agent", "nemoclaw"],
       tags: ["stt", "speech", "transcription"],
       priority: 8,
-      notes: "Speech-to-text fallback when local ASR is not running on the Spark host.",
+      notes:
+        "Speech-to-text fallback when local ASR is not running on the Spark host.",
     },
   }),
   catalogEntry({
@@ -138,7 +141,8 @@ export const staticCatalog: ServiceRecord[] = [
       audience: ["hermes-agent", "nemoclaw"],
       tags: ["tts", "voice", "speech"],
       priority: 8,
-      notes: "Speech synthesis fallback for voice responses and spoken summaries.",
+      notes:
+        "Speech synthesis fallback for voice responses and spoken summaries.",
     },
   }),
   catalogEntry({
@@ -165,7 +169,8 @@ export const staticCatalog: ServiceRecord[] = [
       audience: ["hermes-agent", "nemoclaw"],
       tags: ["v2v", "realtime", "speech-loop"],
       priority: 7,
-      notes: "Conceptual catalog slot for low-latency voice loops spanning Spark-local and hosted services.",
+      notes:
+        "Conceptual catalog slot for low-latency voice loops spanning Spark-local and hosted services.",
     },
   }),
   catalogEntry({
@@ -191,7 +196,8 @@ export const staticCatalog: ServiceRecord[] = [
       audience: ["hermes-agent", "nemoclaw"],
       tags: ["training", "dataset-prep", "workflows"],
       priority: 5,
-      notes: "Represents downstream training workflows that start from services discovered by NemoHermes.",
+      notes:
+        "Represents downstream training workflows that start from services discovered by NemoHermes.",
     },
   }),
   catalogEntry({
@@ -218,7 +224,8 @@ export const staticCatalog: ServiceRecord[] = [
       audience: ["hermes-agent", "nemoclaw"],
       tags: ["fine-tuning", "customization", "alignment"],
       priority: 5,
-      notes: "Tracks fine-tuning and adaptation workflows rather than an inference endpoint.",
+      notes:
+        "Tracks fine-tuning and adaptation workflows rather than an inference endpoint.",
     },
   }),
   catalogEntry({
@@ -244,7 +251,8 @@ export const staticCatalog: ServiceRecord[] = [
       audience: ["hermes-agent", "nemoclaw"],
       tags: ["hosting", "deployment", "nim"],
       priority: 6,
-      notes: "Catalog slot for moving from Spark-local experimentation to hosted NIM deployment surfaces.",
+      notes:
+        "Catalog slot for moving from Spark-local experimentation to hosted NIM deployment surfaces.",
     },
   }),
 ];

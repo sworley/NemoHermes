@@ -1,5 +1,10 @@
 import { request } from "node:http";
-import type { CapabilityRole, ServiceCapability, ServiceMetadata, ServiceRecord } from "./types.js";
+import type {
+  CapabilityRole,
+  ServiceCapability,
+  ServiceMetadata,
+  ServiceRecord,
+} from "./types.js";
 
 interface ProbeSpec {
   id: string;
@@ -12,7 +17,10 @@ interface ProbeSpec {
   input: ServiceRecord["capabilities"]["input"];
   output: ServiceRecord["capabilities"]["output"];
   model?: string;
-  capabilityFlags?: Omit<Partial<ServiceCapability>, "roles" | "input" | "output">;
+  capabilityFlags?: Omit<
+    Partial<ServiceCapability>,
+    "roles" | "input" | "output"
+  >;
   metadata: Omit<ServiceMetadata, "discoveryOrigin" | "probePath">;
 }
 
@@ -76,7 +84,8 @@ const probeSpecs: ProbeSpec[] = [
       audience: ["hermes-agent", "nemoclaw"],
       tags: ["vision", "coding", "multimodal", "spark-local"],
       priority: 11,
-      notes: "Good local multimodal runtime when Hermes Agent needs image-grounded chat on Spark.",
+      notes:
+        "Good local multimodal runtime when Hermes Agent needs image-grounded chat on Spark.",
     },
   },
   {
@@ -107,7 +116,8 @@ const probeSpecs: ProbeSpec[] = [
       audience: ["hermes-agent", "nemoclaw"],
       tags: ["nim", "multimodal", "voice", "spark-local"],
       priority: 13,
-      notes: "Preferred Spark-local NVIDIA surface when it covers the requested role.",
+      notes:
+        "Preferred Spark-local NVIDIA surface when it covers the requested role.",
     },
   },
   {
@@ -216,7 +226,9 @@ export async function discoverLocalServices(): Promise<ServiceRecord[]> {
           reachable: healthy,
           healthy,
           checkedAt,
-          detail: healthy ? `Probe OK (${probe.path})` : `Probe failed (${probe.path})`,
+          detail: healthy
+            ? `Probe OK (${probe.path})`
+            : `Probe failed (${probe.path})`,
         },
         metadata: {
           ...probe.metadata,

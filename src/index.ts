@@ -24,7 +24,9 @@ export interface AgentHostCliContext {
 
 export type PluginCliContext = AgentHostCliContext;
 
-export type PluginCliRegistrar = (ctx: AgentHostCliContext) => void | Promise<void>;
+export type PluginCliRegistrar = (
+  ctx: AgentHostCliContext,
+) => void | Promise<void>;
 
 export interface AgentHostApi {
   id: string;
@@ -33,7 +35,10 @@ export interface AgentHostApi {
   config: HostConfig;
   pluginConfig?: Record<string, unknown>;
   logger: PluginLogger;
-  registerCli: (registrar: PluginCliRegistrar, opts?: { commands?: string[] }) => void;
+  registerCli: (
+    registrar: PluginCliRegistrar,
+    opts?: { commands?: string[] },
+  ) => void;
 }
 
 export type OpenClawPluginApi = AgentHostApi;
@@ -64,18 +69,36 @@ function parseNumber(value: unknown, fallback: number): number {
   return fallback;
 }
 
-export function normalizeNemoHermesConfig(raw: Record<string, unknown> = {}): NemoHermesPluginConfig {
+export function normalizeNemoHermesConfig(
+  raw: Record<string, unknown> = {},
+): NemoHermesPluginConfig {
   return {
-    profile: typeof raw["profile"] === "string" ? raw["profile"] : DEFAULT_PLUGIN_CONFIG.profile,
-    preferLocal: parseBoolean(raw["preferLocal"], DEFAULT_PLUGIN_CONFIG.preferLocal),
-    allowCloudFallback: parseBoolean(raw["allowCloudFallback"], DEFAULT_PLUGIN_CONFIG.allowCloudFallback),
+    profile:
+      typeof raw["profile"] === "string"
+        ? raw["profile"]
+        : DEFAULT_PLUGIN_CONFIG.profile,
+    preferLocal: parseBoolean(
+      raw["preferLocal"],
+      DEFAULT_PLUGIN_CONFIG.preferLocal,
+    ),
+    allowCloudFallback: parseBoolean(
+      raw["allowCloudFallback"],
+      DEFAULT_PLUGIN_CONFIG.allowCloudFallback,
+    ),
     registryPath:
-      typeof raw["registryPath"] === "string" ? raw["registryPath"] : DEFAULT_PLUGIN_CONFIG.registryPath,
-    registryMaxAgeMs: parseNumber(raw["registryMaxAgeMs"], DEFAULT_PLUGIN_CONFIG.registryMaxAgeMs),
+      typeof raw["registryPath"] === "string"
+        ? raw["registryPath"]
+        : DEFAULT_PLUGIN_CONFIG.registryPath,
+    registryMaxAgeMs: parseNumber(
+      raw["registryMaxAgeMs"],
+      DEFAULT_PLUGIN_CONFIG.registryMaxAgeMs,
+    ),
   };
 }
 
-export function loadEnvConfig(env: NodeJS.ProcessEnv = process.env): Partial<NemoHermesPluginConfig> {
+export function loadEnvConfig(
+  env: NodeJS.ProcessEnv = process.env,
+): Partial<NemoHermesPluginConfig> {
   return {
     profile: env.NEMOHERMES_PROFILE,
     preferLocal: env.NEMOHERMES_PREFER_LOCAL,

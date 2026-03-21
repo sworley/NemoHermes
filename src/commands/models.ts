@@ -11,7 +11,11 @@ function formatProfiles(service: ServiceRecord): string {
   return service.metadata?.profileFit?.join(",") ?? "unspecified";
 }
 
-export function logModels(logger: PluginLogger, services: ServiceRecord[], options: ModelLogOptions = {}): void {
+export function logModels(
+  logger: PluginLogger,
+  services: ServiceRecord[],
+  options: ModelLogOptions = {},
+): void {
   logger.info("NemoHermes capability registry");
   if (options.registryPath) logger.info(`  cache=${options.registryPath}`);
   if (options.registrySource) logger.info(`  source=${options.registrySource}`);

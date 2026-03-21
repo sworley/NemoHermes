@@ -33,10 +33,17 @@ function isRegistryState(value: unknown): value is RegistryState {
   if (!value || typeof value !== "object") return false;
 
   const candidate = value as Partial<RegistryState>;
-  return candidate.version === REGISTRY_VERSION && typeof candidate.updatedAt === "string" && Array.isArray(candidate.services);
+  return (
+    candidate.version === REGISTRY_VERSION &&
+    typeof candidate.updatedAt === "string" &&
+    Array.isArray(candidate.services)
+  );
 }
 
-function createRegistryState(profile: string, services: ServiceRecord[]): RegistryState {
+function createRegistryState(
+  profile: string,
+  services: ServiceRecord[],
+): RegistryState {
   return {
     version: REGISTRY_VERSION,
     profile,
@@ -55,7 +62,10 @@ async function readRegistryFile(path: string): Promise<RegistryState | null> {
   }
 }
 
-async function writeRegistryFile(path: string, state: RegistryState): Promise<void> {
+async function writeRegistryFile(
+  path: string,
+  state: RegistryState,
+): Promise<void> {
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, `${JSON.stringify(state, null, 2)}\n`, "utf8");
 }
@@ -65,7 +75,9 @@ export async function inspectRegistry(
 ): Promise<RegistryInspection> {
   const path = resolveRegistryPath(config.registryPath);
   const state = await readRegistryFile(path);
-  const ageMs = state ? Math.max(0, Date.now() - Date.parse(state.updatedAt)) : null;
+  const ageMs = state
+    ? Math.max(0, Date.now() - Date.parse(state.updatedAt))
+    : null;
 
   return {
     path,
@@ -91,7 +103,10 @@ export async function syncRegistry(
 
   try {
     const discovered = await discoverLocalServices();
-    const state = createRegistryState(String(config.profile), mergeCatalogs(discovered));
+    const state = createRegistryState(
+      String(config.profile),
+      mergeCatalogs(discovered),
+    );
 
     await writeRegistryFile(inspection.path, state);
 
