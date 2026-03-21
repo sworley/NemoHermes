@@ -55,13 +55,13 @@ Paste any relevant output.
 
 ## Friction report
 
-What part of the workflow still felt annoying?
+What friction remained in the workflow?
 
 - [ ] Discovery was wrong or incomplete
 - [ ] Route selection was wrong
 - [ ] Metadata was missing
 - [ ] Spark-specific setup was unclear
-- [ ] Mac + Spark ergonomics were still awkward
+- [ ] Mac + Spark ergonomics need improvement
 - [ ] Docs were unclear
 - [ ] Other
 

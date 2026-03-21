@@ -10,7 +10,7 @@ content:
   type: reference
   difficulty: intermediate
   audience: ["developer", "engineer"]
-status: draft
+status: published
 ---
 
 # NemoHermes Architecture

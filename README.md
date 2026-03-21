@@ -3,7 +3,7 @@
 [![CI](https://github.com/Hmbown/NemoHermes/actions/workflows/ci.yml/badge.svg)](https://github.com/Hmbown/NemoHermes/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Hmbown/NemoHermes?display_name=tag)](https://github.com/Hmbown/NemoHermes/releases)
 
-NemoHermes is the standalone NVIDIA capability registry and routing layer for Hermes Agent users and NemoClaw users on NVIDIA hardware, especially DGX Spark.
+NemoHermes is a local NVIDIA capability registry and routing layer for AI services, with integration support for Hermes Agent and NemoClaw, especially on DGX Spark.
 
 It discovers local AI services, normalizes them into one registry, persists that registry on disk, and routes work by capability instead of raw ports or model strings.
 
@@ -14,7 +14,7 @@ NemoHermes is for:
 - NemoClaw users on DGX Spark or mixed Mac + Spark setups
 - operators who want one shared view of text, vision, speech, voice, training, fine-tuning, and hosting surfaces
 
-NemoHermes is not meant to be a generic OpenClaw plugin for arbitrary backends.
+NemoHermes is optimized for NVIDIA and DGX Spark environments rather than general-purpose backend integration.
 The repo keeps a NemoClaw-compatible manifest because that host can load it, but the project itself is the shared NVIDIA/Spark capability layer.
 
 ## Current capabilities
@@ -29,7 +29,7 @@ The repo keeps a NemoClaw-compatible manifest because that host can load it, but
 ## Alpha status
 
 This is an early alpha aimed at two groups:
-- Hermes Agent users building a serious local-first setup on NVIDIA hardware
+- Hermes Agent users building local-first workflows on NVIDIA hardware
 - NemoClaw users on DGX Spark or Mac + Spark layouts
 
 If you try it, the most useful feedback is concrete:
@@ -37,7 +37,7 @@ If you try it, the most useful feedback is concrete:
 - what NemoHermes discovered or missed
 - what route you expected
 - what route it actually picked
-- what part of the DGX Spark or Mac + Spark workflow still felt annoying
+- what friction remained in the DGX Spark or Mac + Spark workflow
 
 ## Quick start
 
@@ -80,14 +80,14 @@ The standalone CLI also accepts environment overrides:
 
 DGX Spark is the primary profile.
 The secondary profile is the common setup where a Mac is the control surface and Spark is the inference host.
-NemoHermes treats that pairing as a first-class workflow problem: discovery, caching, routing, and operator handoff should make the split-machine setup less fragile rather than pushing the complexity back onto the user.
+NemoHermes treats that pairing as a primary workflow: discovery, caching, routing, and operator handoff should make the split-machine setup easier to manage.
 
 ## Docs
 
 - [Getting Started on Spark](docs/get-started/nemohermes-spark.md)
 - [Mac + Spark Ergonomics](docs/get-started/mac-plus-spark.md)
 - [Architecture Reference](docs/reference/nemohermes-architecture.md)
-- [Alpha Release Note](docs/release-alpha.md)
+- [Release Notes for v0.1.0](docs/release-alpha.md)
 - [Alpha Feedback Checklist](docs/alpha-feedback-checklist.md)
 - [Security Policy](SECURITY.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)

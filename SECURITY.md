@@ -10,7 +10,7 @@
 
 Please do not report security issues in public GitHub issues.
 
-If GitHub private vulnerability reporting is enabled for this repository, use that channel:
+Use GitHub private vulnerability reporting for this repository:
 https://github.com/Hmbown/NemoHermes/security/advisories/new
 
 If that flow is unavailable, contact the repository owner privately:

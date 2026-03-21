@@ -3,6 +3,6 @@ contact_links:
   - name: Security reporting
     url: https://github.com/Hmbown/NemoHermes/security/advisories/new
     about: Report vulnerabilities privately. Do not use public issues for security reports.
-  - name: NemoHermes alpha note
+  - name: NemoHermes release notes
     url: https://github.com/Hmbown/NemoHermes/blob/main/docs/release-alpha.md
-    about: Read the alpha note before filing feedback.
+    about: Read the current release notes before filing feedback.

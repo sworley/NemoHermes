@@ -1,6 +1,6 @@
 # NemoHermes alpha feedback checklist
 
-If someone is trying NemoHermes, ask them for concrete artifacts instead of vague impressions.
+If someone is trying NemoHermes, ask them for specific observations and command output.
 
 ## Minimal feedback bundle
 
@@ -17,7 +17,7 @@ If someone is trying NemoHermes, ask them for concrete artifacts instead of vagu
   - relevant `nemohermes route ...` commands
 - expected route
 - actual route
-- what part of the setup still felt annoying
+- what friction remained in the setup
 
 ## Strong feedback questions
 
@@ -37,4 +37,4 @@ If someone is trying NemoHermes, ask them for concrete artifacts instead of vagu
 
 ## Goal
 
-The goal of alpha feedback is to make NemoHermes more legible and more useful on real NVIDIA-heavy local stacks, not to collect generic compliments.
+The goal of alpha feedback is to collect actionable information about discovery, routing, and workflow fit on real NVIDIA systems.

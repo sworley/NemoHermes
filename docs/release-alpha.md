@@ -36,9 +36,9 @@ Useful reports are concrete:
 - missing service metadata
 - rough edges in Spark or Mac + Spark workflows
 
-## Current rough edges
+## Current limitations
 
 - discovery still relies on known probe targets and heuristics
 - some catalog entries are workflow-oriented rather than runtime-driven
-- host integrations are still shallow
+- host integrations are currently limited
 - this is the capability layer, not the full end-user shell

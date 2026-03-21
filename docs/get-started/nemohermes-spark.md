@@ -10,12 +10,12 @@ content:
   type: guide
   difficulty: beginner
   audience: ["developer", "engineer"]
-status: draft
+status: published
 ---
 
 # Getting Started with NemoHermes on DGX Spark
 
-NemoHermes is the layer that makes Spark-hosted services legible.
+NemoHermes helps users discover and route Spark-hosted services.
 Instead of forcing Hermes Agent or NemoClaw users to memorize ports and model strings, it exposes roles such as `chat`, `vision`, `stt`, `tts`, `v2v`, `training`, `fine-tuning`, and `hosting`.
 
 ## Intended workflow
@@ -61,4 +61,4 @@ The useful system boundary is the capability layer above those runtimes.
 
 A common setup is a Mac laptop as the control surface and DGX Spark as the inference box.
 NemoHermes treats that pairing as a primary workflow target, not an edge case.
-The cache and route inspection commands are meant to support that split-machine usage without turning every action into remote endpoint archaeology.
+The cache and route inspection commands are meant to support that split-machine usage without requiring repeated manual inspection of remote endpoints.

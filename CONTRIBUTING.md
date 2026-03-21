@@ -1,7 +1,7 @@
 # Contributing to NemoHermes
 
 NemoHermes is still an alpha.
-The project is trying to make NVIDIA-heavy local AI setups less opaque, especially for Hermes Agent users and NemoClaw users on DGX Spark.
+The project aims to make local NVIDIA AI setups easier to inspect and route, especially for Hermes Agent users and NemoClaw users on DGX Spark.
 
 ## Good contributions
 
@@ -23,7 +23,7 @@ npm run build
 
 ## Style
 
-Keep it small and legible.
+Keep it small and easy to understand.
 The project should stay more like a clean capability layer than a sprawling platform.
 
 Prefer:
@@ -35,7 +35,7 @@ Prefer:
 Avoid:
 - generic backend abstraction for its own sake
 - adding support for everything before the NVIDIA/Spark path feels solid
-- magical routing rules that cannot explain themselves
+- routing rules that are difficult to explain or debug
 
 ## Reporting issues
 

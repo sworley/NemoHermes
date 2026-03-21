@@ -10,13 +10,13 @@ content:
   type: guide
   difficulty: beginner
   audience: ["developer", "engineer"]
-status: draft
+status: published
 ---
 
 # Mac + DGX Spark Ergonomics
 
 NemoHermes is not only about which endpoint is running.
-It is also about making the common two-machine workflow tolerable: a Mac laptop for editing and operator control, and a Spark box for the actual NVIDIA-heavy runtime surface.
+It is also about making the common two-machine workflow easier to manage: a Mac laptop for editing and operator control, and a Spark system running the NVIDIA-backed services.
 
 ## What this layer should make easier
 
@@ -34,7 +34,7 @@ It is also about making the common two-machine workflow tolerable: a Mac laptop 
 
 ## Why this belongs in NemoHermes
 
-The Mac + Spark split is a capability-routing problem more than a shell problem.
+The Mac + Spark split is primarily a service discovery and routing problem.
 The user needs a stable answer to questions like:
 - which local service should handle vision right now?
 - is there still a healthy low-latency speech path?

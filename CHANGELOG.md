@@ -2,7 +2,7 @@
 
 All notable changes to NemoHermes will live here.
 
-The project is still young, so the changelog is keeping the first footprints rather than pretending to be ancient stone.
+This changelog records notable project changes starting from the initial public release.
 
 ## [0.1.0] - 2026-03-21
 
