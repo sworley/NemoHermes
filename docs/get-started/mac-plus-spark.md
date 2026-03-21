@@ -28,7 +28,7 @@ It is also about making the common two-machine workflow tolerable: a Mac laptop 
 ## Practical usage pattern
 
 1. Build NemoHermes once on the machine where you invoke commands.
-2. Run `node dist/standalone.js discover` when the Spark-side service lineup changes.
+2. Run `npx nemohermes discover` when the Spark-side service lineup changes.
 3. Use `models`, `route`, and `doctor` as cheap inspection tools between refreshes.
 4. Keep the registry path somewhere stable if you move between shells or launchers.
 

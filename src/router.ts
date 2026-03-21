@@ -102,7 +102,7 @@ function describeSelection(
   return reasons.join(", ");
 }
 
-function formatConstraints(request: RouteRequest): string {
+export function formatConstraints(request: RouteRequest): string {
   const constraints: string[] = [];
 
   if (request.input?.length)

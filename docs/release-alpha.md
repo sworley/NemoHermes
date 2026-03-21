@@ -30,12 +30,12 @@ The current alpha is useful for:
 npm install
 npm test
 npm run build
-node dist/standalone.js doctor
-node dist/standalone.js discover
-node dist/standalone.js models
-node dist/standalone.js route --role chat --input text --output text
-node dist/standalone.js route --role stt --input audio --output text --realtime
-node dist/standalone.js route --role tts --input text --output audio --realtime
+npx nemohermes doctor
+npx nemohermes discover
+npx nemohermes models
+npx nemohermes route --role chat --input text --output text
+npx nemohermes route --role stt --input audio --output text --realtime
+npx nemohermes route --role tts --input text --output audio --realtime
 ```
 
 ## Best feedback

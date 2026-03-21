@@ -205,7 +205,7 @@ function httpProbe(urlString: string): Promise<boolean> {
 
 export async function discoverLocalServices(): Promise<ServiceRecord[]> {
   const checkedAt = new Date().toISOString();
-  const records = await Promise.all(
+  return Promise.all(
     probeSpecs.map(async (probe) => {
       const healthy = await httpProbe(`${probe.endpoint}${probe.path}`);
       return {
@@ -238,6 +238,4 @@ export async function discoverLocalServices(): Promise<ServiceRecord[]> {
       } satisfies ServiceRecord;
     }),
   );
-
-  return records;
 }

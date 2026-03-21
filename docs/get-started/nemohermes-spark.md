@@ -25,9 +25,9 @@ Instead of forcing Hermes Agent or NemoClaw users to memorize ports and model st
    - vLLM
    - SGLang
    - local STT and TTS where available
-2. Run `node dist/standalone.js discover` to probe them and refresh the persisted registry cache.
-3. Run `node dist/standalone.js models` to inspect the merged local + NVIDIA capability registry.
-4. Run `node dist/standalone.js route --role <role>` to see which service NemoHermes would choose.
+2. Run `npx nemohermes discover` to probe them and refresh the persisted registry cache.
+3. Run `npx nemohermes models` to inspect the merged local + NVIDIA capability registry.
+4. Run `npx nemohermes route --role <role>` to see which service NemoHermes would choose.
 
 If you are loading NemoHermes through a NemoClaw-compatible host, the same flow is available under `openclaw nemohermes ...`.
 

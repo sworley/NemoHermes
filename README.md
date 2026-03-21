@@ -14,9 +14,9 @@ NemoHermes is for:
 NemoHermes is not meant to be a generic OpenClaw plugin for arbitrary backends.
 The repo keeps a NemoClaw-compatible manifest because that host can load it, but the project itself is the shared NVIDIA/Spark capability layer.
 
-## What the prototype does now
+## Current capabilities
 
-- standalone CLI via `nemohermes` or `node dist/standalone.js`
+- standalone CLI via `npx nemohermes`
 - NemoClaw-compatible command registration via `openclaw nemohermes ...`
 - persisted registry cache at `~/.nemohermes/registry.json`
 - local discovery probes for vLLM, SGLang, NIM, faster-whisper, and Piper
@@ -88,11 +88,7 @@ NemoHermes treats that pairing as a first-class workflow problem: discovery, cac
 - [Alpha Feedback Checklist](docs/alpha-feedback-checklist.md)
 - [Contributing](CONTRIBUTING.md)
 
-## Publishing checklist
-
-Before making this public, decide whether the repo still wants any private-only notes, secrets references, or alpha-only setup details removed.
-
-For a GitHub-ready release candidate, the current verification path is:
+## Verification
 
 ```bash
 npm ci
